@@ -1,4 +1,4 @@
-# Biodiversiteit Verkenner 2.1.1 – GitHub Pages
+# Trip Preparation 2.1.2 – GitHub Pages
 
 Deze editie is volledig zelfstandige HTML/CSS/JavaScript. Er is geen Python, Streamlit, server, laptop, Render of betaald hostingabonnement nodig.
 
@@ -13,9 +13,9 @@ Deze editie is volledig zelfstandige HTML/CSS/JavaScript. Er is geen Python, Str
 
 Bestaande repositories en de Streamlit-app blijven ongemoeid. De ZIP zelf hoeft **niet** op GitHub. Alleen index.html is nodig voor de online werking. Met sw.js kan na een geslaagde online eerste start ook de app-shell uit de lokale cache worden geopend; gegevens en fotolinks staan los daarvan. Apps die via de Bestanden-app worden geopend als lokaal HTML-bestand zijn niet een gelijkwaardige test: de echte app verwacht HTTPS en browseropslag.
 
-## Updaten van versie 2.1
+## Updaten van versie 2.1 / 2.1.1
 
-Vervang uitsluitend index.html en sw.js in de bestaande GitHub-repository. Open na de groene GitHub Pages-deployment de site opnieuw (ververs zo nodig in Safari). De versie rechts naast de titel moet 2.1.1 zijn. De bestaande gebieden, verkenningen en API-cache blijven opgeslagen; open de bewaarde verkenning opnieuw om de nieuwe persoonlijke vergelijking uit te voeren. Maak voor de zekerheid vooraf een JSON-back-up.
+Vervang uitsluitend index.html en sw.js in de bestaande GitHub-repository. Open na de groene GitHub Pages-deployment de site opnieuw (ververs zo nodig in Safari). De versie rechts naast de titel moet 2.1.2 zijn. De bestaande gebieden, verkenningen en API-cache blijven opgeslagen; open de bewaarde verkenning opnieuw om de nieuwe persoonlijke vergelijking uit te voeren. Maak voor de zekerheid vooraf een JSON-back-up.
 
 ## Gebruik
 
@@ -23,7 +23,7 @@ Vervang uitsluitend index.html en sw.js in de bestaande GitHub-repository. Open 
 - Kies jaren, maanden, soortgroep, kwaliteit, en desgewenst orde/familie of openbare iNaturalist-gebruikersnaam.
 - Klik **Gebied verkennen**; bij dezelfde instellingen wordt de eerdere verkenning hergebruikt.
 - Klik **Actuele gegevens ophalen** voor een nieuwe verkenning met verse API-pagina's.
-- Sorteer op aantallen of taxonomie, stel minimum of aantal zichtbare fotokaarten in, download CSV of een PDF (16 fotokaarten per A4-pagina). Omdat sommige fotohosts geen browser-CORS toestaan, is ook **Afdrukken / PDF via Safari** beschikbaar. Kies in Safari's afdrukvoorbeeld Delen of open het voorbeeld als PDF en bewaar in Bestanden. Deze route neemt de reeds weergegeven foto's over zonder dat JavaScript de fotobytes hoeft te downloaden.
+- Sorteer op aantallen of taxonomie, stel minimum of aantal zichtbare fotokaarten in, download CSV of een PDF (16 fotokaarten per A4-pagina). Omdat sommige fotohosts geen browser-CORS toestaan, is ook **Afdrukvoorbeeld** beschikbaar. Open het afdrukvoorbeeld, wacht tot de foto’s geladen zijn en tik op **Afdrukken / PDF bewaren**. Reageert de geïnstalleerde webapp niet, tik op **Open in Safari** of kopieer de Safari-link en plak die in de adresbalk van de gewone Safari-app. Kies daar Delen → Druk af en bewaar het afdrukvoorbeeld als PDF in Bestanden. Deze route neemt de reeds weergegeven foto's over zonder dat JavaScript de fotobytes hoeft te downloaden.
 - Gebruik **Zoekinstellingen** om de kaart en filters in te klappen.
 - **Back-up en herstel** in Bewaarde verkenningen maakt een JSON-back-up van gebieden, zoekopdrachten, voltooide resultaten en taxonomie. Foto's, PDF-bestanden en afzonderlijke API-pagina's zijn niet in die back-up opgenomen. Importeren voegt de resultaten toe of herstelt dezelfde opgeslagen sleutel.
 
@@ -56,3 +56,11 @@ Leaflet 1.9.4 (BSD-2-Clause) en jsPDF 3.0.4 (MIT) zijn meegeleverd met licentiet
 Optionele ontwikkelaarstests: installeer Playwright en Pillow met `pip install playwright pillow`, daarna `python -m playwright install chromium`, en draai `python tests/browser_smoke.py` en `python tests/resume_smoke.py`. Voor gewoon gebruik op GitHub is dit niet nodig.
 
 **Extra regressietest 2.1.1:** gesimuleerde upgrade van een bestaande 606-soortenverkenning met een wereldlijst van 11.000 taxa. De 606 gebiedssoorten zijn met 13 gerichte API-aanvragen gecontroleerd; gebiedsgegevens en lokale waarnemingen zijn niet opnieuw opgehaald. Bij een tweede gebied met dezelfde soorten zijn de persoonlijke resultaten volledig uit de cache gebruikt. Een echte iNaturalist-aanvraag met 50 soorten tegelijk is eveneens geslaagd. Voor ontwikkelaars: `tests/upgrade_personal.py` verwacht `BV_OLD_DIR` met de uitgepakte vorige versie.
+
+## Nieuw in 2.1.2
+
+- Nieuwe naam: **Trip Preparation**, ook in het PDF-rapport en de titel van de webapp. De technische namen van IndexedDB en het back-upformaat blijven bewust ongewijzigd zodat bestaande verkenningen bewaard blijven. De naam van een bestaand beginschermicoon wordt door iPadOS beheerd; die kun je zo nodig opnieuw toevoegen.
+- De afdrukknop opent eerst een zichtbaar afdrukvoorbeeld met 16 kaarten per A4. De daadwerkelijke afdrukopdracht vraagt een aparte tik nadat de foto’s geladen zijn. Ook als de iPad-webapp geen afdrukdialoog opent blijft het voorbeeld zichtbaar.
+- De Safari-link bevat de geselecteerde fotokaarten en hun aantallen in het URL-fragment (niet als query naar een server); er is geen gedeelde browseropslag of nieuwe API-berekening nodig. De link bevat geen iNaturalist-gebruikersnaam, maar wel de persoonlijke aantallen als die worden getoond. Deel hem daarom alleen als je die aantallen wilt delen. Voor zeer grote exports kan de link te lang zijn; kies dan minder fotokaarten tegelijk. Foto’s moeten in Safari opnieuw geladen kunnen worden.
+
+- Browsertest met 50 gesimuleerde fotokaarten: vier A4-pagina’s; afdrukken pas na afzonderlijke tik; Safari-link in een schoon browserprofiel zonder nieuwe API-aanroepen. Testen op een fysieke iPad blijft nodig.
