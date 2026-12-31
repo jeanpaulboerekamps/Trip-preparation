@@ -1,4 +1,4 @@
-# Biodiversiteit Verkenner 2.1 – GitHub Pages
+# Biodiversiteit Verkenner 2.1.1 – GitHub Pages
 
 Deze editie is volledig zelfstandige HTML/CSS/JavaScript. Er is geen Python, Streamlit, server, laptop, Render of betaald hostingabonnement nodig.
 
@@ -12,6 +12,10 @@ Deze editie is volledig zelfstandige HTML/CSS/JavaScript. Er is geen Python, Str
 6. Open de URL in Safari. Eventueel: Delen → Zet op beginscherm.
 
 Bestaande repositories en de Streamlit-app blijven ongemoeid. De ZIP zelf hoeft **niet** op GitHub. Alleen index.html is nodig voor de online werking. Met sw.js kan na een geslaagde online eerste start ook de app-shell uit de lokale cache worden geopend; gegevens en fotolinks staan los daarvan. Apps die via de Bestanden-app worden geopend als lokaal HTML-bestand zijn niet een gelijkwaardige test: de echte app verwacht HTTPS en browseropslag.
+
+## Updaten van versie 2.1
+
+Vervang uitsluitend index.html en sw.js in de bestaande GitHub-repository. Open na de groene GitHub Pages-deployment de site opnieuw (ververs zo nodig in Safari). De versie rechts naast de titel moet 2.1.1 zijn. De bestaande gebieden, verkenningen en API-cache blijven opgeslagen; open de bewaarde verkenning opnieuw om de nieuwe persoonlijke vergelijking uit te voeren. Maak voor de zekerheid vooraf een JSON-back-up.
 
 ## Gebruik
 
@@ -30,7 +34,7 @@ Bestaande repositories en de Streamlit-app blijven ongemoeid. De ZIP zelf hoeft 
 - De app houdt rekening met de iNaturalist-aanvraagsnelheid en slaat succesvolle API-pagina's op voordat ze verdergaat. Er is geen onzichtbare server. Laat de app open tijdens grote berekeningen; iPadOS kan een app pauzeren wanneer hij op de achtergrond staat. Na heropenen of opnieuw proberen worden succesvolle pagina's hergebruikt.
 - Gebruik bij voorkeur één tabblad tegelijk om dubbele taken te vermijden.
 - De snelle soortenlijst gebruikt net als de vorige versie de omsluitende rechthoek rond een gebied. De eigen waarnemingen worden wel tegen de getekende polygonen getoetst. GeoJSON wordt gecontroleerd op basisvorm, grenzen en oppervlak; complexe topologische fouten zoals zelfsnijdingen worden niet altijd herkend.
-- Bij meer dan 10.000 taxa op de wereldwijde persoonlijke soortenlijst wordt de persoonlijke vergelijking voorzichtig als fout gemeld; beperk de soortgroep. De gebiedsresultaten blijven beschikbaar. Hiermee voorkomen we foutieve rode randen door een onvolledige wereldlijst.
+- Nieuw in 2.1.1: alleen de soorten uit het gekozen gebied worden in groepjes van maximaal 50 tegelijk vergeleken met alle openbare waarnemingen van de opgegeven gebruiker wereldwijd. Het aantal soorten op de totale persoonlijke lijst is daardoor niet langer een blokkade. De aantallen (ook bevestigde nullen) worden per gebruiker en soort lokaal gecachet en tussen gebieden hergebruikt. Een vergelijking wordt pas gebruikt wanneer alle benodigde groepen volledig zijn opgehaald. Bestaande gebiedsgegevens en lokale waarnemingen blijven bewaard.
 - Kaarten en nog niet gecachte foto's vragen internet. Fotocodes in de PDF worden zo mogelijk op het apparaat bewaard. Als een foto niet kan worden opgehaald, wordt dat in de PDF-status gemeld. De printfunctie is dan een alternatief. Bij een echte test blokkeerde static.inaturalist.org de toegang voor JavaScript, ondanks een normaal zichtbare foto. Dit is niet op te lossen met uitsluitend gratis statische hosting. De offline app-shell werkt alleen als de serviceworker daadwerkelijk geïnstalleerd is.
 - Er worden geen gebruikersaccounts, wachtwoorden of centrale databases gebruikt. De iNaturalist-gebruikersnaam is optioneel en wordt uitsluitend lokaal onthouden.
 - De broncode van de originele Streamlit-versie blijft ongewijzigd. Bestaande servercaches worden niet automatisch overgenomen.
@@ -50,3 +54,5 @@ Leaflet 1.9.4 (BSD-2-Clause) en jsPDF 3.0.4 (MIT) zijn meegeleverd met licentiet
 - Fysieke iPad/Safari en grote Ecuador-datasets zijn nog niet in de praktijk getest.
 
 Optionele ontwikkelaarstests: installeer Playwright en Pillow met `pip install playwright pillow`, daarna `python -m playwright install chromium`, en draai `python tests/browser_smoke.py` en `python tests/resume_smoke.py`. Voor gewoon gebruik op GitHub is dit niet nodig.
+
+**Extra regressietest 2.1.1:** gesimuleerde upgrade van een bestaande 606-soortenverkenning met een wereldlijst van 11.000 taxa. De 606 gebiedssoorten zijn met 13 gerichte API-aanvragen gecontroleerd; gebiedsgegevens en lokale waarnemingen zijn niet opnieuw opgehaald. Bij een tweede gebied met dezelfde soorten zijn de persoonlijke resultaten volledig uit de cache gebruikt. Een echte iNaturalist-aanvraag met 50 soorten tegelijk is eveneens geslaagd. Voor ontwikkelaars: `tests/upgrade_personal.py` verwacht `BV_OLD_DIR` met de uitgepakte vorige versie.
