@@ -1,4 +1,4 @@
-# Trip Preparation 2.2.1 – GitHub Pages
+# Trip Preparation 2.2.2 – GitHub Pages
 
 Deze editie is volledig zelfstandige HTML/CSS/JavaScript. Er is geen Python, Streamlit, server, laptop, Render of betaald hostingabonnement nodig.
 
@@ -15,7 +15,7 @@ Bestaande repositories en de Streamlit-app blijven ongemoeid. De ZIP zelf hoeft 
 
 ## Updaten van een bestaande versie
 
-Vervang uitsluitend index.html en sw.js in de bestaande GitHub-repository. Open na de groene GitHub Pages-deployment de site opnieuw (ververs zo nodig in Safari). De versie rechts naast de titel moet 2.2.1 zijn. De bestaande gebieden, verkenningen en API-cache blijven opgeslagen; open een bewaarde verkenning via het beginscherm. Maak voor de zekerheid vooraf een JSON-back-up.
+Vervang uitsluitend index.html en sw.js in de bestaande GitHub-repository. Open na de groene GitHub Pages-deployment de site opnieuw (ververs zo nodig in Safari). De versie rechts naast de titel moet 2.2.2 zijn. De bestaande gebieden, verkenningen en API-cache blijven opgeslagen; open een bewaarde verkenning via het beginscherm. Maak voor de zekerheid vooraf een JSON-back-up.
 
 ## Gebruik
 
@@ -77,3 +77,9 @@ Optionele ontwikkelaarstests: installeer Playwright en Pillow met `pip install p
 - Bij een geopende verkenning staat de kaart van de bewaarde gebiedsgrens linksboven en het overzicht rechtsboven (op telefoons onder elkaar). De soortenlijst blijft schermbreed. De overzichtskaart volgt de opgeslagen verkenning, ook als je de zoekinstellingen nog niet hebt toegepast.
 - **Bijwerken** start na bevestiging een nieuwe gegevensophaling voor de bestaande verkenning, inclusief gebiedssoorten en persoonlijke wereldwijde en plaatselijke waarnemingen. De vorige versie blijft in Bewaarde verkenningen beschikbaar. De opgeslagen zoekfilters blijven gelijk en de actuele sortering, minimum en aantal fotokaarten worden overgenomen. Nieuwe API-verzoeken gebruiken een nieuwe cachegeneratie en omzeilen de HTTP-cache van de browser. Taxonomie en fotobestanden kunnen nog worden hergebruikt. Tijdens het ophalen toont de knop de voortgang; als alle taken klaar zijn verschijnt de datum/tijd van de laatst voltooide berekening.
 - Browsertest met gesimuleerde API-data (tests/refresh_overview.py): gelijkblijvende zoekfilters, daadwerkelijk nieuwe API-aanroepen voor alle drie de taken, aangepaste resultaten, oude gegevens behouden, weergave-instellingen behouden, kaart links van de status op tablet en gestapeld op telefoon. Geen fysieke iPad getest.
+
+## Nieuw in 2.2.2
+
+- Fotokaarten tonen staat standaard op **Alle** (leeg invoerveld; bestaande technische veiligheidsgrens van 20.000 kaarten). Eerder automatisch opgeslagen limiet 50 wordt eenmalig als standaard alle geïnterpreteerd. Andere handmatig gekozen limieten blijven behouden; vanaf deze versie wordt ook bewust gekozen 50 onthouden. Maak het veld leeg om alle soorten te tonen. PDF en afdrukvoorbeeld volgen de gekozen limiet. Foto’s in het gewone overzicht worden nog steeds pas bij het scrollen geladen.
+- De afdrukweergave gebruikt per pagina vier vaste tabelrijen met maximaal vier kaarten, in plaats van een doorlopende flex/grid-indeling. Pagina’s en kaart-/tabelrijen hebben expliciete afbreekregels. Meer reservemarge voorkomt dat de laatste rij bij een andere printmarge over de pagina loopt. Kies in Safari Delen → Druk af en deel vanuit het afdrukmenu als PDF. Gebruik niet rechtstreeks de optie om een webpagina als PDF te bewaren. Een zeer lange Safari-link kan nog steeds een kleiner aantal kaarten vereisen.
+- Regressietest (tests/print_all.py; vereist daarnaast PyMuPDF): 116 gesimuleerde kaarten, standaard alle, handmatig 50 opgeslagen, terug naar alle, acht pagina’s op A4 en Letter; elke kaartnaam en volledige foto staat op de juiste pagina. Chromium getest; afdrukken via fysieke iPad/Safari blijft te testen.
