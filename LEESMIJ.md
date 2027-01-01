@@ -1,4 +1,4 @@
-# Trip Preparation 2.1.2 – GitHub Pages
+# Trip Preparation 2.2.0 – GitHub Pages
 
 Deze editie is volledig zelfstandige HTML/CSS/JavaScript. Er is geen Python, Streamlit, server, laptop, Render of betaald hostingabonnement nodig.
 
@@ -13,19 +13,19 @@ Deze editie is volledig zelfstandige HTML/CSS/JavaScript. Er is geen Python, Str
 
 Bestaande repositories en de Streamlit-app blijven ongemoeid. De ZIP zelf hoeft **niet** op GitHub. Alleen index.html is nodig voor de online werking. Met sw.js kan na een geslaagde online eerste start ook de app-shell uit de lokale cache worden geopend; gegevens en fotolinks staan los daarvan. Apps die via de Bestanden-app worden geopend als lokaal HTML-bestand zijn niet een gelijkwaardige test: de echte app verwacht HTTPS en browseropslag.
 
-## Updaten van versie 2.1 / 2.1.1
+## Updaten van een bestaande versie
 
-Vervang uitsluitend index.html en sw.js in de bestaande GitHub-repository. Open na de groene GitHub Pages-deployment de site opnieuw (ververs zo nodig in Safari). De versie rechts naast de titel moet 2.1.2 zijn. De bestaande gebieden, verkenningen en API-cache blijven opgeslagen; open de bewaarde verkenning opnieuw om de nieuwe persoonlijke vergelijking uit te voeren. Maak voor de zekerheid vooraf een JSON-back-up.
+Vervang uitsluitend index.html en sw.js in de bestaande GitHub-repository. Open na de groene GitHub Pages-deployment de site opnieuw (ververs zo nodig in Safari). De versie rechts naast de titel moet 2.2.0 zijn. De bestaande gebieden, verkenningen en API-cache blijven opgeslagen; open een bewaarde verkenning via het beginscherm. Maak voor de zekerheid vooraf een JSON-back-up.
 
 ## Gebruik
 
-- Kies een bewaard gebied, importeer GeoJSON of teken op de kaart.
+- Kies op het beginscherm **Verder met een verkenning**, **Bekend gebied kiezen** of **Nieuw gebied verkennen**. De laatste route toont eerst de kaart en gebiedsopslag; pas daarna verschijnen de zoekfilters.
 - Kies jaren, maanden, soortgroep, kwaliteit, en desgewenst orde/familie of openbare iNaturalist-gebruikersnaam.
 - Klik **Gebied verkennen**; bij dezelfde instellingen wordt de eerdere verkenning hergebruikt.
 - Klik **Actuele gegevens ophalen** voor een nieuwe verkenning met verse API-pagina's.
 - Sorteer op aantallen of taxonomie, stel minimum of aantal zichtbare fotokaarten in, download CSV of een PDF (16 fotokaarten per A4-pagina). Omdat sommige fotohosts geen browser-CORS toestaan, is ook **Afdrukvoorbeeld** beschikbaar. Open het afdrukvoorbeeld, wacht tot de foto’s geladen zijn en tik op **Afdrukken / PDF bewaren**. Reageert de geïnstalleerde webapp niet, tik op **Open in Safari** of kopieer de Safari-link en plak die in de adresbalk van de gewone Safari-app. Kies daar Delen → Druk af en bewaar het afdrukvoorbeeld als PDF in Bestanden. Deze route neemt de reeds weergegeven foto's over zonder dat JavaScript de fotobytes hoeft te downloaden.
-- Gebruik **Zoekinstellingen** om de kaart en filters in te klappen.
-- **Back-up en herstel** in Bewaarde verkenningen maakt een JSON-back-up van gebieden, zoekopdrachten, voltooide resultaten en taxonomie. Foto's, PDF-bestanden en afzonderlijke API-pagina's zijn niet in die back-up opgenomen. Importeren voegt de resultaten toe of herstelt dezelfde opgeslagen sleutel.
+- Resultaten worden standaard schermbreed getoond. Gebruik **Zoekinstellingen** om de kaart en filters te openen; **Beginscherm** brengt je terug naar de drie keuzes. Een directe link met een verkennings-ID opent de betreffende verkenning.
+- **Back-up en herstel** onderaan het beginscherm maakt een JSON-back-up van gebieden, zoekopdrachten, voltooide resultaten en taxonomie. Foto's, PDF-bestanden en afzonderlijke API-pagina's zijn niet in die back-up opgenomen. Importeren voegt de resultaten toe of herstelt dezelfde opgeslagen sleutel.
 
 ## Technische keuzes
 
@@ -64,3 +64,10 @@ Optionele ontwikkelaarstests: installeer Playwright en Pillow met `pip install p
 - De Safari-link bevat de geselecteerde fotokaarten en hun aantallen in het URL-fragment (niet als query naar een server); er is geen gedeelde browseropslag of nieuwe API-berekening nodig. De link bevat geen iNaturalist-gebruikersnaam, maar wel de persoonlijke aantallen als die worden getoond. Deel hem daarom alleen als je die aantallen wilt delen. Voor zeer grote exports kan de link te lang zijn; kies dan minder fotokaarten tegelijk. Foto’s moeten in Safari opnieuw geladen kunnen worden.
 
 - Browsertest met 50 gesimuleerde fotokaarten: vier A4-pagina’s; afdrukken pas na afzonderlijke tik; Safari-link in een schoon browserprofiel zonder nieuwe API-aanroepen. Testen op een fysieke iPad blijft nodig.
+
+## Nieuw in 2.2.0
+
+- Drie afzonderlijke routes op het beginscherm, met aantallen opgeslagen verkenningen en gebieden; bij doorgaan is de laatst geopende verkenning standaard geselecteerd.
+- Nieuwe gebieden worden eerst getekend of geïmporteerd en bewaard. Bekende gebieden openen meteen met zoekfilters. Nieuwe zoekopdrachten beginnen met de standaardfilters; eerdere verkenningen herstellen hun eigen filters en fotokaartinstellingen.
+- De kaart en gebiedsopties zijn tijdens het bekijken van resultaten standaard ingeklapt. Back-up en herstel staat op het beginscherm. De gegevensstructuur en PDF-export zijn niet gewijzigd.
+- Regressietest met gesimuleerde API-data: de drie routes, eerdere filters en resultaten, offline heropenen, back-up, CSV, PDF en geen nieuwe API-aanroepen bij het openen van een eerder resultaat. iPad- en telefoonformaat gecontroleerd in Chromium, niet op fysieke iPad.
