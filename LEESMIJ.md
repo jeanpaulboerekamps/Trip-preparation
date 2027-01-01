@@ -1,4 +1,4 @@
-# Trip Preparation 2.2.0 – GitHub Pages
+# Trip Preparation 2.2.1 – GitHub Pages
 
 Deze editie is volledig zelfstandige HTML/CSS/JavaScript. Er is geen Python, Streamlit, server, laptop, Render of betaald hostingabonnement nodig.
 
@@ -15,7 +15,7 @@ Bestaande repositories en de Streamlit-app blijven ongemoeid. De ZIP zelf hoeft 
 
 ## Updaten van een bestaande versie
 
-Vervang uitsluitend index.html en sw.js in de bestaande GitHub-repository. Open na de groene GitHub Pages-deployment de site opnieuw (ververs zo nodig in Safari). De versie rechts naast de titel moet 2.2.0 zijn. De bestaande gebieden, verkenningen en API-cache blijven opgeslagen; open een bewaarde verkenning via het beginscherm. Maak voor de zekerheid vooraf een JSON-back-up.
+Vervang uitsluitend index.html en sw.js in de bestaande GitHub-repository. Open na de groene GitHub Pages-deployment de site opnieuw (ververs zo nodig in Safari). De versie rechts naast de titel moet 2.2.1 zijn. De bestaande gebieden, verkenningen en API-cache blijven opgeslagen; open een bewaarde verkenning via het beginscherm. Maak voor de zekerheid vooraf een JSON-back-up.
 
 ## Gebruik
 
@@ -24,7 +24,7 @@ Vervang uitsluitend index.html en sw.js in de bestaande GitHub-repository. Open 
 - Klik **Gebied verkennen**; bij dezelfde instellingen wordt de eerdere verkenning hergebruikt.
 - Klik **Actuele gegevens ophalen** voor een nieuwe verkenning met verse API-pagina's.
 - Sorteer op aantallen of taxonomie, stel minimum of aantal zichtbare fotokaarten in, download CSV of een PDF (16 fotokaarten per A4-pagina). Omdat sommige fotohosts geen browser-CORS toestaan, is ook **Afdrukvoorbeeld** beschikbaar. Open het afdrukvoorbeeld, wacht tot de foto’s geladen zijn en tik op **Afdrukken / PDF bewaren**. Reageert de geïnstalleerde webapp niet, tik op **Open in Safari** of kopieer de Safari-link en plak die in de adresbalk van de gewone Safari-app. Kies daar Delen → Druk af en bewaar het afdrukvoorbeeld als PDF in Bestanden. Deze route neemt de reeds weergegeven foto's over zonder dat JavaScript de fotobytes hoeft te downloaden.
-- Resultaten worden standaard schermbreed getoond. Gebruik **Zoekinstellingen** om de kaart en filters te openen; **Beginscherm** brengt je terug naar de drie keuzes. Een directe link met een verkennings-ID opent de betreffende verkenning.
+- De kaart en verkenningsstatus staan bovenaan naast elkaar, de soortenlijst daaronder over de volle breedte. Gebruik **Zoekinstellingen** om de bewerkbare kaart en filters te openen; **Beginscherm** brengt je terug naar de drie keuzes. Een directe link met een verkennings-ID opent de betreffende verkenning.
 - **Back-up en herstel** onderaan het beginscherm maakt een JSON-back-up van gebieden, zoekopdrachten, voltooide resultaten en taxonomie. Foto's, PDF-bestanden en afzonderlijke API-pagina's zijn niet in die back-up opgenomen. Importeren voegt de resultaten toe of herstelt dezelfde opgeslagen sleutel.
 
 ## Technische keuzes
@@ -71,3 +71,9 @@ Optionele ontwikkelaarstests: installeer Playwright en Pillow met `pip install p
 - Nieuwe gebieden worden eerst getekend of geïmporteerd en bewaard. Bekende gebieden openen meteen met zoekfilters. Nieuwe zoekopdrachten beginnen met de standaardfilters; eerdere verkenningen herstellen hun eigen filters en fotokaartinstellingen.
 - De kaart en gebiedsopties zijn tijdens het bekijken van resultaten standaard ingeklapt. Back-up en herstel staat op het beginscherm. De gegevensstructuur en PDF-export zijn niet gewijzigd.
 - Regressietest met gesimuleerde API-data: de drie routes, eerdere filters en resultaten, offline heropenen, back-up, CSV, PDF en geen nieuwe API-aanroepen bij het openen van een eerder resultaat. iPad- en telefoonformaat gecontroleerd in Chromium, niet op fysieke iPad.
+
+## Nieuw in 2.2.1
+
+- Bij een geopende verkenning staat de kaart van de bewaarde gebiedsgrens linksboven en het overzicht rechtsboven (op telefoons onder elkaar). De soortenlijst blijft schermbreed. De overzichtskaart volgt de opgeslagen verkenning, ook als je de zoekinstellingen nog niet hebt toegepast.
+- **Bijwerken** start na bevestiging een nieuwe gegevensophaling voor de bestaande verkenning, inclusief gebiedssoorten en persoonlijke wereldwijde en plaatselijke waarnemingen. De vorige versie blijft in Bewaarde verkenningen beschikbaar. De opgeslagen zoekfilters blijven gelijk en de actuele sortering, minimum en aantal fotokaarten worden overgenomen. Nieuwe API-verzoeken gebruiken een nieuwe cachegeneratie en omzeilen de HTTP-cache van de browser. Taxonomie en fotobestanden kunnen nog worden hergebruikt. Tijdens het ophalen toont de knop de voortgang; als alle taken klaar zijn verschijnt de datum/tijd van de laatst voltooide berekening.
+- Browsertest met gesimuleerde API-data (tests/refresh_overview.py): gelijkblijvende zoekfilters, daadwerkelijk nieuwe API-aanroepen voor alle drie de taken, aangepaste resultaten, oude gegevens behouden, weergave-instellingen behouden, kaart links van de status op tablet en gestapeld op telefoon. Geen fysieke iPad getest.
